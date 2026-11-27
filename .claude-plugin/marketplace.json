@@ -1,0 +1,15 @@
+{
+  "name": "math-drawing-kit",
+  "description": "The Math Drawing Kit plugin marketplace.",
+  "owner": {
+    "name": "ray-math"
+  },
+  "plugins": [
+    {
+      "name": "math-drawing-kit",
+      "description": "Draw math diagrams and return editable SVG, PNG and reusable conditions.",
+      "source": "./plugins/math-drawing-kit",
+      "category": "Education"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "math-drawing-lab-asset/v1",
+  "id": "ball",
+  "name": "공",
+  "description": "번호를 넣을 수 있는 둥근 공",
+  "viewbox": 1.2,
+  "parts": [
+    {
+      "type": "circle",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "radius": 0.28,
+      "fill": "white",
+      "stroke": "black"
+    }
+  ],
+  "slots": {},
+  "variants": {
+    "light": {
+      "parts": [
+        {
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.28,
+          "fill": "white",
+          "stroke": "black",
+          "width_scale": 0.57,
+          "shade": {
+            "kind": "radial",
+            "center": [
+              -0.065,
+              0.085
+            ],
+            "radius": 0.42,
+            "stops": [
+              [
+                0,
+                1
+              ],
+              [
+                0.68,
+                1
+              ],
+              [
+                1,
+                0.84
+              ]
+            ],
+            "steps": 96
+          }
+        }
+      ]
+    },
+    "gray": {
+      "parts": [
+        {
+          "type": "circle",
+          "center": [0.0, 0.0],
+          "radius": 0.28,
+          "fill": "white",
+          "stroke": "black",
+          "width_scale": 0.57,
+          "shade": {
+            "kind": "radial",
+            "center": [-0.135, 0.155],
+            "radius": 0.49,
+            "stops": [[0, 0.95], [1, 0.645]],
+            "steps": 96
+          }
+        }
+      ]
+    },
+    "dark_gray": {
+      "parts": [
+        {
+          "type": "circle",
+          "center": [0.0, 0.0],
+          "radius": 0.28,
+          "fill": "white",
+          "stroke": "black",
+          "width_scale": 0.57,
+          "shade": {
+            "kind": "radial",
+            "center": [-0.06, 0.13],
+            "radius": 0.43,
+            "stops": [[0, 0.55], [1, 0.325]],
+            "steps": 96
+          }
+        }
+      ]
+    },
+    "dark": {
+      "parts": [
+        {
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.28,
+          "fill": "white",
+          "stroke": "black",
+          "width_scale": 0.57,
+          "shade": {
+            "kind": "radial",
+            "center": [
+              -0.065,
+              0.085
+            ],
+            "radius": 0.42,
+            "stops": [
+              [
+                0,
+                0.4294
+              ],
+              [
+                1,
+                0.0732
+              ]
+            ],
+            "steps": 96
+          }
+        }
+      ]
+    }
+  }
+}
