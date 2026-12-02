@@ -3,6 +3,8 @@
 import argparse
 import json
 import math
+import sys
+from functools import lru_cache
 from pathlib import Path
 
 from drawing import Drawing, PT_TO_MM
@@ -42,6 +44,43 @@ def label(drawing, text, center, height, gray=0):
             points = [(left + index * advance + x * glyph_width, top + y * height)
                       for x, y in stroke]
             drawing.polyline(points, .18, gray)
+    drawing.end_group()
+
+
+@lru_cache(maxsize=1)
+def ball_font():
+    try:
+        from matplotlib import get_data_path
+        from matplotlib.font_manager import FontProperties
+        from matplotlib.textpath import TextPath
+
+        font_file = Path(get_data_path()) / "fonts" / "ttf" / "cmr10.ttf"
+        properties = FontProperties(fname=str(font_file))
+        # Flatten curves at a larger size than the final figure to retain detail.
+        reference = TextPath((0, 0), "0123456789", size=100, prop=properties)
+        return TextPath, properties, float(reference.get_extents().height)
+    except (ImportError, OSError, RuntimeError):
+        print("Warning: Computer Modern Roman is unavailable. Ball numbers use built-in strokes.", file=sys.stderr)
+        return None
+
+
+def ball_number(drawing, text, center, height, gray):
+    font = ball_font()
+    if font is None:
+        label(drawing, text, center, height, gray)
+        return
+
+    text_path, properties, reference_height = font
+    outline = text_path((0, 0), text, size=100, prop=properties)
+    ink = outline.get_extents()
+    ink_x = float((ink.x0 + ink.x1) / 2)
+    ink_y = float((ink.y0 + ink.y1) / 2)
+    scale = height / reference_height
+    cx, cy = center
+    contours = [[(cx + (float(x) - ink_x) * scale, cy - (float(y) - ink_y) * scale)
+                 for x, y in contour[:-1]] for contour in outline.to_polygons()]
+    drawing.group({"aria-label": text, "data-font": "Computer Modern Roman"})
+    drawing.compound_polygon(contours, gray)
     drawing.end_group()
 
 
@@ -151,8 +190,8 @@ def probability_balls(drawing, balls):
                     [(position, round(level * 255)) for position, level in shade["stops"]])
         drawing.circle((x, y), part["radius"] * scale, 255, CURVE * part["width_scale"], gradient)
         if number is not None:
-            label(drawing, str(number), (x, y), min(4, spacing * .25),
-                  255 if tone in ("dark", "dark_gray") else 0)
+            ball_number(drawing, str(number), (x, y), min(4, spacing * .25),
+                        255 if tone in ("dark", "dark_gray") else 0)
 
 
 def render(spec, output):

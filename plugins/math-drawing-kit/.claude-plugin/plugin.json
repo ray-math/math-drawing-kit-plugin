@@ -1,7 +1,7 @@
 {
   "name": "math-drawing-kit",
   "displayName": "Math Drawing Kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Draw polynomial graphs and shaded probability balls. Export PNG, editable SVG and reusable JSON.",
   "author": {
     "name": "ray-math"

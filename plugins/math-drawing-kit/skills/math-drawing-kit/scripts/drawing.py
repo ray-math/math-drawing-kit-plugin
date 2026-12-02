@@ -56,9 +56,13 @@ class Raster:
                    max(ax, bx) + half, max(ay, by) + half, shade)
 
     def polygon(self, points, gray):
-        pixels = [(x * PPMM, y * PPMM) for x, y in points]
+        self.compound_polygon((points,), gray)
+
+    def compound_polygon(self, contours, gray):
+        contours = [[(x * PPMM, y * PPMM) for x, y in points] for points in contours]
+        pixels = [point for points in contours for point in points]
         xs, ys = zip(*pixels)
-        edges = tuple(zip(pixels, pixels[1:] + pixels[:1]))
+        edges = tuple(edge for points in contours for edge in zip(points, points[1:] + points[:1]))
 
         def shade(x, y):
             count = 0
@@ -146,6 +150,11 @@ class Drawing:
     def polygon(self, points, gray=0):
         self.parts.append(f'<polygon points="{points_attr(points)}" fill="{color(gray)}"/>')
         self.raster.polygon(points, gray)
+
+    def compound_polygon(self, contours, gray=0):
+        path = " ".join(f"M {points_attr(points)} Z" for points in contours)
+        self.parts.append(f'<path d="{path}" fill="{color(gray)}" fill-rule="evenodd"/>')
+        self.raster.compound_polygon(contours, gray)
 
     def circle(self, center, radius, fill, stroke, gradient=None):
         paint = color(fill)
